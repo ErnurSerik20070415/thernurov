@@ -1,0 +1,71 @@
+import java.util.*;
+
+public class Graph {
+
+    private Map<Integer, List<Integer>> adjList;
+    private boolean directed;
+    private int edges;
+
+    public Graph(boolean directed) {
+        this.directed = directed;
+        this.adjList = new HashMap<>();
+        this.edges = 0;
+    }
+
+    public void addVertex(int v) {
+        adjList.putIfAbsent(v, new ArrayList<>());
+    }
+
+    public void addEdge(int u, int v) {
+        addVertex(u);
+        addVertex(v);
+
+        adjList.get(u).add(v);
+        if (!directed) {
+            adjList.get(v).add(u);
+        }
+        edges++;
+    }
+
+    public List<Integer> neighbors(int u) {
+        return adjList.getOrDefault(u, new ArrayList<>());
+    }
+
+    public int vertexCount() {
+        return adjList.size();
+    }
+
+    public int edgeCount() {
+        return edges;
+    }
+
+    public int[][] buildAdjMatrix(int n) {
+        int[][] matrix = new int[n][n];
+
+        for (int u : adjList.keySet()) {
+            for (int v : adjList.get(u)) {
+                matrix[u][v] = 1;
+            }
+        }
+        return matrix;
+    }
+
+    public static void main(String[] args) {
+        Graph g = new Graph(false);
+
+        g.addEdge(0, 1);
+        g.addEdge(0, 2);
+        g.addEdge(1, 3);
+        g.addEdge(2, 3);
+
+        System.out.println("Vertices: " + g.vertexCount());
+        System.out.println("Edges: " + g.edgeCount());
+        System.out.println("Neighbors of 0: " + g.neighbors(0));
+
+        int[][] matrix = g.buildAdjMatrix(4);
+        System.out.println("Adjacency Matrix:");
+        for (int i = 0; i < 4; i++) {
+            System.out.println(Arrays.toString(matrix[i]));
+        }
+    }
+}
